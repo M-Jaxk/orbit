@@ -1,4 +1,4 @@
-# Problem 2: Orbit Token Swap
+# Orbit Token Swap
 
 Orbit is a responsive token swap demo built with Vite and TypeScript. The swap page supports real ETH↔USDC testnet swaps on Ethereum Sepolia through Uniswap V3. The balances page displays supported on-chain Sepolia assets from the connected wallet.
 
