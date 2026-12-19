@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f2f5ff" />
+    <meta name="description" content="A simple token swap quote interface." />
+    <title>Orbit — Token swap</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link href="/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Orbit home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>orbit<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-active" href="#swap">Swap</a>
+        <a href="/balances/">Balances</a>
+        <a href="/transactions/">Transactions</a>
+      </nav>
+      <span class="wallet-status" id="wallet-status" role="status" aria-live="polite">Sepolia testnet · connect wallet to review a swap</span>
+      <button class="wallet-button" id="wallet-button" type="button">Connect wallet</button>
+    </header>
+
+    <main id="swap">
+      <section class="intro">
+        <div class="eyebrow"><span class="eyebrow-spark">✳</span> YOUR TOKENS, IN MOTION</div>
+        <h1>Make your next<br /><span>move count.</span></h1>
+        <p>Swap between tokens in a few clicks.<br />Clear rates, no guesswork.</p>
+      </section>
+
+      <section class="swap-card" aria-labelledby="swap-title">
+        <div class="card-heading">
+          <div>
+            <div class="card-kicker">QUICK EXCHANGE</div>
+            <h2 id="swap-title">Swap tokens</h2>
+          </div>
+          <button class="icon-button settings-button" type="button" id="settings-button" aria-label="Quote settings" title="Quote settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.7a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Z"/><path d="m19.4 13.5 1.1.8-1.5 2.6-1.3-.5a7.8 7.8 0 0 1-1.5.9l-.2 1.4h-3l-.3-1.4a7.8 7.8 0 0 1-1.5-.9l-1.3.5-1.5-2.6 1.1-.8a7.4 7.4 0 0 1 0-1.8l-1.1-.8 1.5-2.6 1.3.5a7.8 7.8 0 0 1 1.5-.9l.3-1.4h3l.2 1.4a7.8 7.8 0 0 1 1.5.9l1.3-.5 1.5 2.6-1.1.8a7.4 7.4 0 0 1 0 1.8Z"/></svg>
+          </button>
+        </div>
+
+        <form id="swap-form" novalidate>
+          <div class="amount-panel" id="pay-panel">
+            <div class="panel-topline"><label for="pay-amount">You pay</label><span>Balance <strong id="pay-balance">—</strong></span></div>
+            <div class="amount-row">
+              <input id="pay-amount" name="payAmount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="form-error" />
+              <button class="token-select" type="button" data-side="pay" aria-label="Choose token to pay">
+                <img class="token-icon" id="pay-icon" alt="" />
+                <span class="token-symbol" id="pay-symbol">Loading</span>
+                <span class="token-chevron">⌄</span>
+              </button>
+            </div>
+            <div class="panel-foot"><span id="pay-usd">Sepolia test asset · no financial value</span><button type="button" class="max-button" id="max-button">MAX</button></div>
+          </div>
+
+          <button class="flip-button" id="flip-button" type="button" aria-label="Swap token direction" title="Swap token direction">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11m0 0-3-3m3 3-3 3M17 17H6m0 0 3 3m-3-3 3-3"/></svg>
+          </button>
+
+          <div class="amount-panel receive-panel" id="receive-panel">
+            <div class="panel-topline"><label for="receive-amount">You receive</label><span>Balance <strong id="receive-balance">—</strong></span></div>
+            <div class="amount-row">
+              <input id="receive-amount" type="text" placeholder="0.00" readonly aria-label="Estimated amount to receive" />
+              <button class="token-select" type="button" data-side="receive" aria-label="Choose token to receive">
+                <img class="token-icon" id="receive-icon" alt="" />
+                <span class="token-symbol" id="receive-symbol">Loading</span>
+                <span class="token-chevron">⌄</span>
+              </button>
+            </div>
+            <div class="panel-foot"><span id="receive-usd">Sepolia test asset · no financial value</span><span class="estimate-label">ESTIMATED</span></div>
+          </div>
+
+          <div class="quote-box" id="quote-box" aria-live="polite">
+            <div class="quote-line"><span>Exchange rate</span><strong id="exchange-rate">Fetching market rates…</strong></div>
+            <div class="quote-line"><span>Minimum received</span><strong id="minimum-received">—</strong></div>
+            <div class="quote-line"><span>Route gas</span><strong id="network-fee">—</strong></div>
+            <div class="quote-line"><span>Output recipient</span><strong id="receive-recipient">Connect wallet</strong></div>
+            <div class="quote-line"><span>Rate source</span><strong id="rate-source">Uniswap V3 · Sepolia</strong></div>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert"></p>
+          <p class="swap-status" id="swap-status" role="status" aria-live="polite">Connect MetaMask and choose Sepolia to request an on-chain quote.</p>
+          <p class="swap-status" id="pending-notice" hidden>
+            Pending transaction: <a class="review-transaction-link" id="pending-transaction-link" target="_blank" rel="noopener noreferrer">View on Sepolia Etherscan</a>
+            <span class="recipient-break" id="pending-recipient" hidden></span>
+            <button type="button" class="review-cancel" id="check-pending-button">Check status</button>
+          </p>
+          <button class="submit-button" id="submit-button" type="submit" disabled>
+            <span class="button-label">Connect wallet to quote</span><span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+          <p class="disclaimer">Sepolia testnet only. Review every amount and transaction in MetaMask; test tokens have no financial value.</p>
+        </form>
+      </section>
+
+      <div class="trust-note"><span class="status-pulse"></span><span id="feed-status">Sepolia testnet · read-only quote until you sign</span><span class="trust-divider">·</span><span>Only ETH and USDC are supported</span></div>
+      <footer><span>© 2025 Orbit Exchange</span><span>Designed for a smoother swap.</span></footer>
+    </main>
+
+    <dialog class="token-dialog" id="token-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-heading"><div><span class="card-kicker">SELECT ASSET</span><h2 id="dialog-title">Choose a token</h2></div><button class="icon-button close-dialog" type="button" aria-label="Close token selector">×</button></div>
+      <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="token-search" type="search" placeholder="Search name or ticker" autocomplete="off" /></label>
+      <div class="token-list" id="token-list" role="listbox" aria-label="Available tokens"></div>
+      <p class="dialog-footnote">Only Sepolia ETH and verified Sepolia USDC are supported. Test tokens have no financial value.</p>
+    </dialog>
+
+    <dialog class="result-dialog review-dialog" id="review-dialog" aria-labelledby="review-title">
+      <div class="card-kicker">SEPOLIA TESTNET</div>
+      <h2 id="review-title">Review your swap</h2>
+      <p class="review-warning">This will submit a real testnet transaction. Review the details in MetaMask before signing.</p>
+      <p class="review-warning" id="recipient-warning" hidden></p>
+      <div class="review-summary">
+        <div><span>You pay</span><strong id="review-pay">—</strong></div>
+        <div><span>You receive (estimated)</span><strong id="review-receive">—</strong></div>
+        <div><span>Minimum received · 0.5% slippage</span><strong id="review-minimum">—</strong></div>
+        <div><span>Route</span><strong id="review-route">Uniswap V3</strong></div>
+        <div><span>Output recipient</span><strong class="recipient-break" id="review-recipient">—</strong></div>
+        <div><span>Approval</span><strong id="review-approval">—</strong></div>
+        <div><span>Network fee</span><strong>MetaMask estimates each transaction</strong></div>
+      </div>
+      <p class="review-status" id="review-status" role="status" aria-live="polite"></p>
+      <p class="form-error" id="review-error" role="alert"></p>
+      <a class="review-transaction-link" id="review-transaction-link" target="_blank" rel="noopener noreferrer" hidden>View transaction on Sepolia Etherscan</a>
+      <div class="review-actions">
+        <button class="review-cancel" id="review-cancel" type="button">Cancel</button>
+        <button class="submit-button" id="review-confirm" type="button" disabled><span class="button-label">Confirm in MetaMask</span></button>
+      </div>
+    </dialog>
+
+    <dialog class="result-dialog" id="result-dialog" aria-labelledby="result-title">
+      <div class="result-orb" aria-hidden="true"><span>✓</span></div>
+      <div class="card-kicker">SEPOLIA TRANSACTION</div>
+      <h2 id="result-title">Swap complete</h2>
+      <p id="result-copy">Your Sepolia testnet transaction has been confirmed.</p>
+      <a class="review-transaction-link" id="result-transaction-link" target="_blank" rel="noopener noreferrer" hidden>View confirmed transaction on Sepolia Etherscan</a>
+      <button class="submit-button result-close" id="result-close" type="button"><span class="button-label">Back to swap</span><span class="button-arrow">↗</span></button>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/features/swap/route.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f2f5ff" />
+    <meta name="description" content="View on-chain Sepolia balances for your connected wallet." />
+    <title>Balances — Orbit</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link href="/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Orbit home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>orbit<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/">Swap</a>
+        <a class="nav-active" href="/balances/" aria-current="page">Balances</a>
+        <a href="/transactions/">Transactions</a>
+      </nav>
+      <span class="wallet-status" id="wallet-status" role="status" aria-live="polite">Sepolia testnet · connect wallet to review a swap</span>
+      <button class="wallet-button" id="wallet-button" type="button">Connect wallet</button>
+    </header>
+
+    <main class="balances-main">
+      <section class="balances-intro">
+        <div class="eyebrow"><span class="eyebrow-spark">✳</span> LIVE WALLET ASSETS</div>
+        <h1>Your Sepolia assets,<br /><span>updated live.</span></h1>
+        <p>Actual on-chain balances from your connected wallet.</p>
+      </section>
+
+      <section class="wallet-balance-card primary-wallet-balance" aria-labelledby="wallet-balance-title">
+        <div class="card-kicker">SEPOLIA · TEST NETWORK</div>
+        <h2 id="wallet-balance-title">Sepolia test balances</h2>
+        <p id="wallet-native-balance" role="status" aria-live="polite">Connect a wallet to read its Sepolia test ETH balance.</p>
+        <div class="wallet-token-balances" id="wallet-erc20-balances" aria-live="polite">Connect a wallet to read allowlisted test-token balances.</div>
+        <p class="wallet-token-note">Sepolia USDC is a test token with no financial value.</p>
+      </section>
+
+      <section class="holdings-section" aria-labelledby="holdings-title">
+        <div class="holdings-heading"><div><span class="card-kicker">SEPOLIA · ON-CHAIN</span><h2 id="holdings-title">Wallet assets</h2></div><label class="holding-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="holding-filter" type="search" placeholder="Filter assets" aria-label="Filter wallet assets" /></label></div>
+        <div class="holdings-list" id="holdings-list" aria-live="polite"><div class="holdings-loading"><span class="loading-spinner"></span> Loading balances…</div></div>
+        <div class="empty-holdings" id="empty-holdings" hidden></div>
+      </section>
+
+      <div class="balances-note"><span class="status-pulse"></span><span id="balance-status">Waiting for wallet connection</span><span class="trust-divider">·</span><span>Only Sepolia ETH and verified USDC are listed</span></div>
+      <div class="balances-cta"><span>Ready to swap your Sepolia assets?</span><a href="/">Swap tokens <span aria-hidden="true">↗</span></a></div>
+      <footer><span>© 2025 Orbit Exchange</span><span>Amounts are read directly from Sepolia.</span></footer>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/features/balances/route.ts"></script>
+  </body>
+</html>

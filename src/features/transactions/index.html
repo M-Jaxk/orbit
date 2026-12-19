@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f2f5ff" />
+    <meta name="description" content="View Orbit swaps recorded for your connected Sepolia wallet." />
+    <title>Transactions — Orbit</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link href="/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Orbit home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>orbit<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/">Swap</a>
+        <a href="/balances/">Balances</a>
+        <a class="nav-active" href="/transactions/" aria-current="page">Transactions</a>
+      </nav>
+      <span class="wallet-status" id="wallet-status" role="status" aria-live="polite">Sepolia testnet · connect wallet to review your swaps</span>
+      <button class="wallet-button" id="wallet-button" type="button">Connect wallet</button>
+    </header>
+
+    <main class="balances-main">
+      <section class="balances-intro">
+        <div class="eyebrow"><span class="eyebrow-spark">✳</span> SEPOLIA ACTIVITY</div>
+        <h1>Your transactions,<br /><span>clear and tracked.</span></h1>
+        <p>Orbit swaps for the connected wallet.</p>
+      </section>
+
+      <section class="transactions-card" aria-labelledby="transactions-title">
+        <div class="transactions-heading">
+          <div>
+            <span class="card-kicker">ON-CHAIN SWAPS</span>
+            <h2 id="transactions-title">Transaction history</h2>
+          </div>
+          <button class="review-cancel" id="refresh-transactions" type="button">Refresh</button>
+        </div>
+        <p class="transactions-status" id="transactions-status" role="status" aria-live="polite">Connect your wallet to view Orbit swaps.</p>
+        <div class="transactions-scroll">
+          <table class="transactions-table">
+            <thead>
+              <tr>
+                <th scope="col">Status</th>
+                <th scope="col">From</th>
+                <th scope="col">Output recipient</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Date</th>
+                <th scope="col">Transaction</th>
+              </tr>
+            </thead>
+            <tbody id="transactions-list"></tbody>
+          </table>
+        </div>
+        <p class="transactions-empty" id="transactions-empty" hidden>No Orbit swaps are saved for this wallet in this browser yet.</p>
+        <p class="transactions-note">History is stored in this browser and covers Orbit swaps only. It does not include wallet activity from other apps or devices. Estimated outputs are marked until verified from the Sepolia receipt.</p>
+      </section>
+
+      <div class="balances-note"><span class="status-pulse"></span><span>Sepolia testnet</span><span class="trust-divider">·</span><span>Transactions are public on-chain</span></div>
+      <div class="balances-cta"><span>Ready for another swap?</span><a href="/">Swap tokens <span aria-hidden="true">↗</span></a></div>
+      <footer><span>© 2025 Orbit Exchange</span><span>Sepolia test transactions have no financial value.</span></footer>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/features/transactions/route.ts"></script>
+  </body>
+</html>
